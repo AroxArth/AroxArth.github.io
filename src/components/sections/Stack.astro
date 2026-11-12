@@ -1,13 +1,20 @@
 ---
-const languages = [
+// Each tile shows a devicon `icon` class, or a text `glyph` when devicon has
+// no icon for the tool (AI tooling).
+type Tool = { name: string; icon?: string; glyph?: string };
+
+const languages: Tool[] = [
   { name: "TypeScript", icon: "devicon-typescript-plain" },
   { name: "JavaScript", icon: "devicon-javascript-plain" },
   { name: "C#", icon: "devicon-csharp-plain" },
+  { name: "Kotlin", icon: "devicon-kotlin-plain" },
+  { name: "Python", icon: "devicon-python-plain" },
+  { name: "Java", icon: "devicon-java-plain" },
   { name: "SQL Server", icon: "devicon-microsoftsqlserver-plain" },
   { name: "PostgreSQL", icon: "devicon-postgresql-plain" },
 ];
 
-const technologies = [
+const technologies: Tool[] = [
   { name: "Next.js", icon: "devicon-nextjs-plain" },
   { name: "React", icon: "devicon-react-original" },
   { name: "Node.js", icon: "devicon-nodejs-plain" },
@@ -19,6 +26,18 @@ const technologies = [
   { name: "VS Code", icon: "devicon-vscode-plain" },
   { name: "Astro", icon: "devicon-astro-plain" },
 ];
+
+const aiTooling: Tool[] = [
+  { name: "Claude Code", glyph: "✳" },
+  { name: "MCP", glyph: "⇄" },
+  { name: "Engram", glyph: "◈" },
+];
+
+const groups = [
+  { title: "Lenguajes", items: languages },
+  { title: "Tecnologías", items: technologies },
+  { title: "IA y tooling", items: aiTooling },
+];
 ---
 
 <section id="stack" class="mx-auto max-w-5xl px-6 py-28">
@@ -28,36 +47,28 @@ const technologies = [
   </h2>
 
   <div class="mt-12 space-y-10">
-    <div>
-      <h3 data-animate class="mb-5 text-sm font-medium uppercase tracking-wider text-muted">
-        Lenguajes
-      </h3>
-      <ul data-animate-group class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
-        {
-          languages.map((l) => (
-            <li class="tech-tile glass-card group">
-              <i class={`${l.icon} text-5xl transition-colors group-hover:text-accent`} aria-hidden="true" />
-              <span class="text-sm font-medium">{l.name}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <div>
-      <h3 data-animate class="mb-5 text-sm font-medium uppercase tracking-wider text-muted">
-        Tecnologías
-      </h3>
-      <ul data-animate-group class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
-        {
-          technologies.map((t) => (
-            <li class="tech-tile glass-card group">
-              <i class={`${t.icon} text-5xl transition-colors group-hover:text-accent`} aria-hidden="true" />
-              <span class="text-sm font-medium">{t.name}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    {
+      groups.map((g) => (
+        <div>
+          <h3 data-animate class="mb-5 text-sm font-medium uppercase tracking-wider text-muted">
+            {g.title}
+          </h3>
+          <ul data-animate-group class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+            {g.items.map((t) => (
+              <li class="tech-tile glass-card group">
+                {t.icon ? (
+                  <i class={`${t.icon} text-5xl transition-colors group-hover:text-accent`} aria-hidden="true" />
+                ) : (
+                  <span class="text-5xl leading-none transition-colors group-hover:text-accent" aria-hidden="true">
+                    {t.glyph}
+                  </span>
+                )}
+                <span class="text-sm font-medium">{t.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
   </div>
 </section>

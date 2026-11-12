@@ -19,6 +19,8 @@
 - [x] T1 — Portfolio: rewrite Process phases as ODD with SDD branch; mention ODD in About/Experience. Route: inline (small copy edits in 3 files). Check: `npm run build`.
 - [x] T2 — Profile README rewrite (portfolio link, ODD + SDD flow, featured projects, compact stack). Route: inline (single file). Check: structural readback.
 
+- [x] T3 — Stack: add Kotlin, Python, Java and an "IA y tooling" group (Claude Code, MCP, Engram); "Recién egresado" → "Egresado" in Hero/About; AI tooling badges in README. Route: inline. Check: `npm run build`.
+
 ## Acceptance criteria
 
 - Process section shows the ODD flow and names SDD as the formal branch.
