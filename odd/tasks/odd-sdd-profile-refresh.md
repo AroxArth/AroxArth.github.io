@@ -20,6 +20,8 @@
 - [x] T2 — Profile README rewrite (portfolio link, ODD + SDD flow, featured projects, compact stack). Route: inline (single file). Check: structural readback.
 
 - [x] T3 — Stack: add Kotlin, Python, Java and an "IA y tooling" group (Claude Code, MCP, Engram); "Recién egresado" → "Egresado" in Hero/About; AI tooling badges in README. Route: inline. Check: `npm run build`.
+- [x] T4 — Portfolio projects: add TattooView, Tarjeta Mascotas NFC, Carlos Ayasta web, copiloto-llamada. Route: delegated (4+ files to map). Check: `npm run build` passed; commit `514b067`.
+- [x] T5 — Profile README: EN/ES with language switch, animated header (capsule-render, typing SVG), custom animated ODD+SDD diagram (`assets/odd-flow.{en,es}.svg`), featured projects incl. TattooView and copiloto-llamada. Route: inline. Check: SVGs rendered in headless Edge; external image URLs return 200.
 
 ## Acceptance criteria
 
