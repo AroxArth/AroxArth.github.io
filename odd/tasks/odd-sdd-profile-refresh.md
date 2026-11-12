@@ -1,0 +1,34 @@
+# ODD + SDD profile refresh
+
+**Objective:** Present the real workflow (ODD by default, SDD when ambiguity demands it) on the portfolio and modernize the GitHub profile README.
+
+**Problem:** The portfolio and profile README describe only SDD; the README layout is dated (giphy, plain badge lists, no featured projects or portfolio link).
+
+**Scope:** Copy/content only. No animation, layout, or dependency changes.
+- Portfolio (`AroxArth.github.io`, branch `feat/odd-sdd-process`): Process, About, Experience copy.
+- Profile (`AroxArth/AroxArth`, branch `docs/profile-readme-refresh`): README rewrite.
+
+**Constraints:** Process animation scales with `[data-phase]` count (`src/scripts/animations.ts:72-75`), so phases can change freely.
+
+**TDD:** off (copy-only changes; no test runner in the project). Checks: `npm run build`.
+
+**Delivery strategy:** single-pr per repo (forecast < 400 authored lines).
+
+## Tasks
+
+- [ ] T1 — Portfolio: rewrite Process phases as ODD with SDD branch; mention ODD in About/Experience. Route: inline (small copy edits in 3 files). Check: `npm run build`.
+- [ ] T2 — Profile README rewrite (portfolio link, ODD + SDD flow, featured projects, compact stack). Route: inline (single file). Check: structural readback.
+
+## Acceptance criteria
+
+- Process section shows the ODD flow and names SDD as the formal branch.
+- README links the portfolio, explains ODD + SDD, and features public projects.
+- Build passes.
+
+## Progress / evidence
+
+_pending_
+
+## Next step
+
+T1.

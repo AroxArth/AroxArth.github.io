@@ -2,12 +2,14 @@
 // Pinned, scroll-scrubbed sequence. A video plays frame-by-frame as the
 // section background (canvas image sequence) while the process phases animate
 // on top — scrolling controls both. The global aurora shows around it.
+// ODD (Organic Driven Development) is the default flow; SDD (Spec-Driven
+// Development) is the formal branch taken only when ambiguity demands it.
 const phases = [
-  { n: "01", label: "Explorar", desc: "Entiendo el problema y el terreno antes de tocar una línea de código." },
-  { n: "02", label: "Especificar", desc: "Defino requisitos y contratos claros. Sin ambigüedad." },
-  { n: "03", label: "Diseñar", desc: "Elijo la arquitectura: limpia, hexagonal, mantenible." },
-  { n: "04", label: "Construir", desc: "Dirijo a la IA para implementar, con TDD como red de seguridad." },
-  { n: "05", label: "Verificar", desc: "Valido contra la especificación. Nada se da por hecho." },
+  { n: "01", label: "Explorar", desc: "Leo el código y los requisitos antes de proponer nada." },
+  { n: "02", label: "Decidir", desc: "Una pregunta a la vez. Las decisiones de producto las toma el humano." },
+  { n: "03", label: "Planificar", desc: "Si es grande, lo parto en tareas trazables. Si es ambiguo, abro SDD: propuesta, spec y diseño." },
+  { n: "04", label: "Construir", desc: "Tarea por tarea, con TDD. Cada tarea cierra en un commit revisable." },
+  { n: "05", label: "Verificar", desc: "Checks reales y revisión según el riesgo. Nada se da por hecho." },
 ];
 ---
 
@@ -17,7 +19,7 @@ const phases = [
     <div class="proceso-overlay"></div>
 
     <div class="proceso-content">
-      <p class="eyebrow" data-index="◆">Cómo trabajo</p>
+      <p class="eyebrow" data-index="◆">Cómo trabajo · ODD + SDD</p>
 
       <div class="proceso-stage">
         {
