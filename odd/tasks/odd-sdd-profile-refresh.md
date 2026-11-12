@@ -16,8 +16,8 @@
 
 ## Tasks
 
-- [ ] T1 — Portfolio: rewrite Process phases as ODD with SDD branch; mention ODD in About/Experience. Route: inline (small copy edits in 3 files). Check: `npm run build`.
-- [ ] T2 — Profile README rewrite (portfolio link, ODD + SDD flow, featured projects, compact stack). Route: inline (single file). Check: structural readback.
+- [x] T1 — Portfolio: rewrite Process phases as ODD with SDD branch; mention ODD in About/Experience. Route: inline (small copy edits in 3 files). Check: `npm run build`.
+- [x] T2 — Profile README rewrite (portfolio link, ODD + SDD flow, featured projects, compact stack). Route: inline (single file). Check: structural readback.
 
 ## Acceptance criteria
 
@@ -27,8 +27,9 @@
 
 ## Progress / evidence
 
-_pending_
+- T1: `npm run build` passed; commit `3af09ec` on `feat/odd-sdd-process`. Review assess: medium, `under_budget` (not due).
+- T2: skillicons URLs return 200; commit `eca507d` on `docs/profile-readme-refresh` (AroxArth/AroxArth). Passive docs change.
 
 ## Next step
 
-T1.
+User decides push/PR for both branches and which follow-up improvements to take.
