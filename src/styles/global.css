@@ -783,5 +783,4 @@ html:not(.dark) .project-card:hover {
    `--lg-fallback` and `data-lg-live` are set by src/scripts/liquidGlass.ts. */
 html.lg-scrolling [data-lg-live] {
   backdrop-filter: var(--lg-fallback) !important;
-  -webkit-backdrop-filter: var(--lg-fallback) !important;
 }
