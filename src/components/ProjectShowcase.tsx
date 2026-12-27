@@ -155,16 +155,31 @@ export default function ProjectShowcase({ projects }: Props) {
               ))}
             </ul>
 
-            {current.repo && (
-              <a
-                href={current.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-btn mt-6 inline-flex text-sm"
-              >
-                Ver repositorio
-                <ArrowIcon />
-              </a>
+            {(current.repo || current.url) && (
+              <div className="mt-6 flex flex-wrap gap-3">
+                {current.url && (
+                  <a
+                    href={current.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass-btn inline-flex text-sm"
+                  >
+                    Ver sitio
+                    <ArrowIcon />
+                  </a>
+                )}
+                {current.repo && (
+                  <a
+                    href={current.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass-btn inline-flex text-sm"
+                  >
+                    Ver repositorio
+                    <ArrowIcon />
+                  </a>
+                )}
+              </div>
             )}
           </div>
         </div>

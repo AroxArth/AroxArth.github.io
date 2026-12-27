@@ -14,6 +14,8 @@ export interface Project {
   category: "professional" | "personal";
   /** Public repo URL, or null for private client work. */
   repo: string | null;
+  /** Public live site, only when it is already published. */
+  url?: string;
   /**
    * Context the project was built in. Client systems are described as work done
    * at the employer, without naming confidential clients.
@@ -73,6 +75,70 @@ export const projects: Project[] = [
     images: [],
   },
   {
+    slug: "ventas-medio-comunicacion",
+    name: "Sistema de ventas",
+    tagline: "Ventas, contratos y facturación electrónica para un medio de comunicación",
+    problem:
+      "Un medio de comunicación controlaba sus ventas de publicidad en un reporte de Excel, sin trazabilidad de clientes, contratos ni facturación.",
+    solution:
+      "Aplicación web con ventas, contratos, productos y comentarios; registro de clientes con consulta de RUC y DNI; facturación electrónica SUNAT con detracción; roles y menús configurables, dashboard de métricas y reportes.",
+    role: "Desarrollador en el equipo de LCT Global — desarrollo full-stack.",
+    tech: ["NestJS 11", "React 19", "TypeScript", "Prisma", "PostgreSQL 16", "Tailwind CSS 4", "Docker"],
+    kind: "Web · Sistema empresarial",
+    category: "professional",
+    repo: null,
+    client: "Medio de comunicación (vía LCT Global)",
+    images: [],
+  },
+  {
+    slug: "pos-gastronomico",
+    name: "Punto de venta gastronómico",
+    tagline: "Mesas, cocina, caja, facturación e inventario en un solo sistema",
+    problem:
+      "Negocios gastronómicos de un mismo grupo necesitaban gestionar mesas, pedidos, caja, facturación e inventario sin mezclar su información.",
+    solution:
+      "Sistema multi-tenant con aislamiento por empresa a nivel de base de datos: mesas y pedidos, pantalla de cocina, turnos de caja, facturación SUNAT y guías de remisión, venta mayorista por peso e inventario multialmacén con lotes, vencimientos, lectura de código de barras y reportes en Excel.",
+    role: "Desarrollador en el equipo de LCT Global — desarrollo full-stack.",
+    tech: ["Next.js 15", "React 19", "TypeScript", "Prisma", "PostgreSQL 17", "NextAuth v5", "Vitest", "Docker"],
+    kind: "Web · Punto de venta",
+    category: "professional",
+    repo: null,
+    client: "Negocios gastronómicos (vía LCT Global)",
+    images: [],
+  },
+  {
+    slug: "auditoria-ia",
+    name: "Plataforma de auditoría con IA",
+    tagline: "Contrasta un informe de auditoría con su evidencia y marca inconsistencias",
+    problem:
+      "Revisar que cada cifra y afirmación de un informe de auditoría coincida con su evidencia es un trabajo manual, lento y propenso a errores.",
+    solution:
+      "Plataforma web que extrae datos de PDF, Excel y Word con su ubicación exacta, ejecuta validaciones de consistencia deterministas y ofrece sugerencias de IA que siempre citan su fuente. Incluye espacio de revisión con anotaciones, planificación de auditoría (materialidad, muestreo), encargos y roles.",
+    role: "Desarrollador en el equipo de LCT Global — desarrollo full-stack.",
+    tech: ["NestJS 11", "React 19", "TypeScript", "Prisma", "pdf.js", "ExcelJS", "ProseMirror", "Docker"],
+    kind: "Web · IA aplicada",
+    category: "professional",
+    repo: null,
+    client: "Producto de LCT Global para firmas de auditoría",
+    images: [],
+  },
+  {
+    slug: "migracion-foxpro",
+    name: "Migración de sistema administrativo",
+    tagline: "De Visual FoxPro 9 a una aplicación web",
+    problem:
+      "Un sistema administrativo en Visual FoxPro 9 (propuestas, presupuestos, cuotas, cobranzas y facturación) ya no podía evolucionar ni usarse fuera de la oficina.",
+    solution:
+      "Aplicación web que reimplementa las reglas de negocio extraídas de los formularios originales, contrastadas con los datos existentes: propuestas, presupuestos, pagos, bancos, personal y reportes, con facturación SUNAT, detracción, tipo de cambio, roles y migración de usuarios.",
+    role: "Desarrollador en el equipo de LCT Global — análisis del sistema legado y desarrollo.",
+    tech: ["NestJS 11", "React 19", "TypeScript", "Prisma", "MySQL 8", "TanStack Query", "Docker"],
+    kind: "Web · Modernización de legacy",
+    category: "professional",
+    repo: null,
+    client: "Firma de servicios profesionales (vía LCT Global)",
+    images: [],
+  },
+  {
     slug: "lct-web",
     name: "LCT Global — Web",
     tagline: "Rediseño del sitio corporativo",
@@ -101,6 +167,7 @@ export const projects: Project[] = [
     category: "professional",
     repo: null,
     client: "Estudio Olarte & Asociados (vía LCT Global)",
+    url: "https://estudioolarte.pe",
     images: [],
   },
   {
