@@ -184,6 +184,7 @@ export const projects: Project[] = [
     category: "professional",
     repo: null,
     client: "Carlos Ayasta",
+    url: "https://carlosayasta.com",
     images: [],
   },
   {
