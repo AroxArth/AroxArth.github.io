@@ -78,17 +78,53 @@ export function initAnimations() {
     if (canvas && ctx) {
       const FRAME_COUNT = 150;
       const images: HTMLImageElement[] = [];
-      for (let i = 1; i <= FRAME_COUNT; i++) {
-        const img = new Image();
-        img.src = `/frames/frame-${String(i).padStart(3, "0")}.jpg`;
-        images.push(img);
-      }
+      // Performance: the 150 frames (~3.6 MB) used to download and decode on
+      // page load, competing with the hero animation. They now load only when
+      // the section is about one viewport away.
+      const loadFrames = () => {
+        if (images.length) return;
+        for (let i = 1; i <= FRAME_COUNT; i++) {
+          const img = new Image();
+          img.decoding = "async";
+          img.src = `/frames/frame-${String(i).padStart(3, "0")}.jpg`;
+          if (i === 1) img.addEventListener("load", resize);
+          images.push(img);
+        }
+      };
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            loadFrames();
+            io.disconnect();
+          }
+        },
+        { rootMargin: "100% 0px" },
+      );
+      io.observe(proceso);
+
       const frame = { i: 0 };
       const zoom = { v: 1 };
+
+      // Performance: two scrubbed tweens (frame + zoom) both requested a draw,
+      // so the full-screen canvas was painted twice per tick. Draws are now
+      // coalesced into one per animation frame and skipped when nothing changed.
+      let drawQueued = false;
+      let lastKey = "";
+      const requestDraw = () => {
+        if (drawQueued) return;
+        drawQueued = true;
+        requestAnimationFrame(() => {
+          drawQueued = false;
+          draw();
+        });
+      };
 
       const draw = () => {
         const img = images[Math.round(frame.i)];
         if (!img || !img.complete || !img.naturalWidth) return;
+        const key = `${Math.round(frame.i)}|${zoom.v.toFixed(3)}|${canvas.width}x${canvas.height}`;
+        if (key === lastKey) return;
+        lastKey = key;
         const cw = canvas.width;
         const ch = canvas.height;
         const iw = img.naturalWidth;
@@ -119,10 +155,10 @@ export function initAnimations() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(canvas.clientWidth * dpr);
         canvas.height = Math.round(canvas.clientHeight * dpr);
+        lastKey = ""; // assigning width/height clears the canvas: always repaint
         draw();
       };
 
-      images[0].addEventListener("load", resize);
       window.addEventListener("resize", resize);
       resize();
 
@@ -130,7 +166,7 @@ export function initAnimations() {
       gsap.to(frame, {
         i: FRAME_COUNT - 1,
         ease: "none",
-        onUpdate: draw,
+        onUpdate: requestDraw,
         scrollTrigger: { trigger: proceso, start: "top top", end: dist, scrub: true },
       });
 
@@ -149,7 +185,7 @@ export function initAnimations() {
       gsap.to(zoom, {
         v: 4,
         ease: "none",
-        onUpdate: draw,
+        onUpdate: requestDraw,
         scrollTrigger: { trigger: proceso, start: "top top", end: dist, scrub: true },
       });
     }
