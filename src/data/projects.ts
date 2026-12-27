@@ -88,6 +88,22 @@ export const projects: Project[] = [
     images: [],
   },
   {
+    slug: "estudio-olarte-web",
+    name: "Estudio Olarte — Web",
+    tagline: "Rediseño del sitio de una firma de contabilidad, auditoría y tributación",
+    problem:
+      "El sitio de Estudio Olarte & Asociados, hecho en WordPress, necesitaba presentar con claridad sus servicios y verse actual.",
+    solution:
+      "Sitio estático de 16 páginas con 11 páginas de servicios generadas desde datos de contenido, SEO por página, tema claro y oscuro con verificación de contraste WCAG, animaciones de scroll y héroe WebGL con opción de movimiento reducido. El contenido se migró desde el sitio anterior.",
+    role: "Desarrollador en el equipo de LCT Global — implementación del sitio y migración de contenido.",
+    tech: ["Astro 5", "TypeScript", "Tailwind CSS 4", "GSAP", "OGL (WebGL)"],
+    kind: "Web · Sitio corporativo",
+    category: "professional",
+    repo: null,
+    client: "Estudio Olarte & Asociados (vía LCT Global)",
+    images: [],
+  },
+  {
     slug: "carlos-ayasta-web",
     name: "Carlos Ayasta — Web",
     tagline: "Sitio de fotografía documental con libros, blog y financiación colectiva",
