@@ -145,12 +145,13 @@ export const projects: Project[] = [
     problem: "El sitio corporativo necesitaba una presentación actual de la marca, sus servicios y su portafolio.",
     solution:
       "Rediseño completo de la interfaz: héroe con partículas WebGL, animaciones fluidas, secciones de servicios y portafolio, páginas de empresa y páginas legales.",
-    role: "Desarrollador front-end en LCT Global — diseño e implementación de la interfaz.",
+    role: "Desarrollador en el equipo de LCT Global — participación en el desarrollo de la interfaz.",
     tech: ["React 19", "Vite", "Framer Motion", "Three.js", "Tailwind CSS"],
     kind: "Web · Front-end",
     category: "professional",
     repo: null,
     client: "LCT Global",
+    url: "https://lctglobal.pe",
     images: [],
   },
   {

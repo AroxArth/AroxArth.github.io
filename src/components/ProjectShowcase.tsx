@@ -87,9 +87,9 @@ export default function ProjectShowcase({ projects }: Props) {
               </button>
             </div>
 
-            {/* Screenshots */}
+            {/* Screenshots — the block is hidden until a project has captures. */}
+            {current.images.length > 0 && (
             <div className="mt-6">
-              {current.images.length > 0 ? (
                 <figure>
                   <img
                     src={current.images[shot]}
@@ -110,22 +110,8 @@ export default function ProjectShowcase({ projects }: Props) {
                     </div>
                   )}
                 </figure>
-              ) : (
-                <div className="relative flex h-40 items-center justify-center overflow-hidden rounded-xl border border-[var(--glass-border)]">
-                  <div
-                    className="absolute inset-0 opacity-50"
-                    style={{
-                      background:
-                        "linear-gradient(135deg, color-mix(in srgb, var(--accent) 40%, transparent), transparent 65%)",
-                    }}
-                  />
-                  <div className="relative flex flex-col items-center gap-2 text-center">
-                    <CameraIcon />
-                    <p className="text-sm text-muted">Capturas próximamente</p>
-                  </div>
-                </div>
-              )}
             </div>
+            )}
 
             <div className="mt-6 space-y-3 leading-relaxed">
               <p>
@@ -251,15 +237,6 @@ function CloseIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M18 6 6 18M6 6l12 12" />
-    </svg>
-  );
-}
-
-function CameraIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-[var(--muted)]">
-      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-      <circle cx="12" cy="13" r="4" />
     </svg>
   );
 }
