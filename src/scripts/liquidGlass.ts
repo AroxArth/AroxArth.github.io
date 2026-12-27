@@ -211,6 +211,30 @@ function applyConfig(c: ResolvedConfig, refs: ReturnType<typeof createFilterSVG>
   refs.blur.setAttribute("stdDeviation", String(c.displace));
 }
 
+/**
+ * Performance: the SVG displacement backdrop runs on the CPU in Chromium and is
+ * recomputed whenever the content behind it changes. On fixed elements (theme
+ * toggle) that means every scroll frame, which capped scrolling well below the
+ * display refresh rate. During scroll, `html.lg-scrolling` switches every live
+ * glass to a GPU `blur()`; refraction returns once scrolling has been idle.
+ */
+let _scrollWatcher = false;
+function watchScrollIdle() {
+  if (_scrollWatcher) return;
+  _scrollWatcher = true;
+  const root = document.documentElement;
+  let idle = 0;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!root.classList.contains("lg-scrolling")) root.classList.add("lg-scrolling");
+      clearTimeout(idle);
+      idle = window.setTimeout(() => root.classList.remove("lg-scrolling"), 180);
+    },
+    { passive: true },
+  );
+}
+
 export function createLiquidGlass(
   element: HTMLElement,
   options: LiquidGlassOptions = {},
@@ -235,6 +259,12 @@ export function createLiquidGlass(
   const id = options.filterId ?? `liquid-glass-${++_instanceCount}`;
   const refs = createFilterSVG(id);
   document.body.appendChild(refs.svg);
+
+  // While the page scrolls, the CSS swaps this element to its GPU blur
+  // fallback (see `html.lg-scrolling [data-lg-live]` in global.css).
+  element.setAttribute("data-lg-live", "");
+  element.style.setProperty("--lg-fallback", fallback);
+  watchScrollIdle();
 
   let currentOpts = { ...options };
   let config = resolveConfig(element, currentOpts);
@@ -282,6 +312,8 @@ export function createLiquidGlass(
       element.style.backdropFilter = "";
       element.style.setProperty("-webkit-backdrop-filter", "");
       element.style.background = "";
+      element.removeAttribute("data-lg-live");
+      element.style.removeProperty("--lg-fallback");
     },
   };
 }

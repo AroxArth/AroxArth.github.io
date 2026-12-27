@@ -778,3 +778,10 @@ html:not(.dark) .project-card:hover {
     transform: translateZ(0) scale(1.08);
   }
 }
+
+/* Liquid glass during scroll: GPU blur instead of the CPU SVG refraction.
+   `--lg-fallback` and `data-lg-live` are set by src/scripts/liquidGlass.ts. */
+html.lg-scrolling [data-lg-live] {
+  backdrop-filter: var(--lg-fallback) !important;
+  -webkit-backdrop-filter: var(--lg-fallback) !important;
+}
