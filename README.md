@@ -4,7 +4,7 @@ Portafolio profesional de **Jairo Aron Huamán Ayasta**, Software Developer en L
 Desarrollo aplicaciones web y sistemas empresariales: integraciones, bases de datos y despliegues.
 
 🌐 **En vivo:** https://aroxarth.github.io
-💼 **LinkedIn:** https://www.linkedin.com/in/jairo-aron-huaman-ayasta-a11a70352/
+💼 **LinkedIn:** https://www.linkedin.com/in/aron-huaman/
 
 ## Perfil
 
