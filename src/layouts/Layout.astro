@@ -10,9 +10,11 @@ interface Props {
 }
 
 const {
-  title = "Jairo Aron Huamán Ayasta — AI-Driven Software Architect & Full-Stack Developer",
-  description = "Portafolio de Jairo Aron Huamán Ayasta: arquitecto de software AI-Driven y desarrollador Full-Stack. Sistemas de pensiones, aplicaciones de escritorio y plataformas web.",
+  title = "Jairo Aron Huamán Ayasta — Software Developer",
+  description = "Software Developer en Lima, Perú. Desarrollo aplicaciones web y sistemas empresariales: integraciones, bases de datos y despliegues. Experiencia en LCT Global y CCPL.",
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -21,8 +23,22 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="author" content="Jairo Aron Huamán Ayasta" />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Jairo Aron Huamán Ayasta" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="profile:first_name" content="Jairo Aron" />
+    <meta property="profile:last_name" content="Huamán Ayasta" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
 
     {/* No-flash theme init: LIGHT (B&W) is the default; opt into dark only when
         the visitor has explicitly chosen it. Runs before first paint. */}

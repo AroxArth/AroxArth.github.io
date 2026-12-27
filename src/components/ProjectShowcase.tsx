@@ -127,9 +127,16 @@ export default function ProjectShowcase({ projects }: Props) {
               )}
             </div>
 
-            <p className="mt-6 leading-relaxed text-[var(--muted)]">
-              {current.description}
-            </p>
+            <div className="mt-6 space-y-3 leading-relaxed">
+              <p>
+                <span className="font-semibold">El problema: </span>
+                <span className="text-[var(--muted)]">{current.problem}</span>
+              </p>
+              <p>
+                <span className="font-semibold">La solución: </span>
+                <span className="text-[var(--muted)]">{current.solution}</span>
+              </p>
+            </div>
 
             <div className="mt-5 space-y-3 text-sm">
               <p>
@@ -137,7 +144,7 @@ export default function ProjectShowcase({ projects }: Props) {
                 <span className="text-[var(--muted)]">{current.role}</span>
               </p>
               <p>
-                <span className="font-semibold">Cliente: </span>
+                <span className="font-semibold">Contexto: </span>
                 <span className="text-[var(--muted)]">{current.client}</span>
               </p>
             </div>

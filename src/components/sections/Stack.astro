@@ -1,49 +1,55 @@
 ---
 // Each tile shows a devicon `icon` class, or a text `glyph` when devicon has
-// no icon for the tool (AI tooling).
+// no icon for the tool. Only technologies used in real work or shipped projects.
 type Tool = { name: string; icon?: string; glyph?: string };
 
 const languages: Tool[] = [
   { name: "TypeScript", icon: "devicon-typescript-plain" },
   { name: "JavaScript", icon: "devicon-javascript-plain" },
+  { name: "PHP", icon: "devicon-php-plain" },
   { name: "C#", icon: "devicon-csharp-plain" },
-  { name: "Kotlin", icon: "devicon-kotlin-plain" },
   { name: "Python", icon: "devicon-python-plain" },
+  { name: "Kotlin", icon: "devicon-kotlin-plain" },
   { name: "Java", icon: "devicon-java-plain" },
-  { name: "SQL Server", icon: "devicon-microsoftsqlserver-plain" },
-  { name: "PostgreSQL", icon: "devicon-postgresql-plain" },
 ];
 
-const technologies: Tool[] = [
-  { name: "Next.js", icon: "devicon-nextjs-plain" },
+const frameworks: Tool[] = [
   { name: "React", icon: "devicon-react-original" },
-  { name: "Node.js", icon: "devicon-nodejs-plain" },
-  { name: ".NET MAUI", icon: "devicon-dotnetcore-plain" },
-  { name: "Prisma", icon: "devicon-prisma-original" },
-  { name: "Tailwind CSS", icon: "devicon-tailwindcss-plain" },
-  { name: "Docker", icon: "devicon-docker-plain" },
-  { name: "GitHub", icon: "devicon-github-original" },
-  { name: "VS Code", icon: "devicon-vscode-plain" },
+  { name: "Next.js", icon: "devicon-nextjs-plain" },
   { name: "Astro", icon: "devicon-astro-plain" },
+  { name: "Node.js", icon: "devicon-nodejs-plain" },
+  { name: ".NET MAUI · Blazor", icon: "devicon-dotnetcore-plain" },
+  { name: "Tailwind CSS", icon: "devicon-tailwindcss-plain" },
+  { name: "Prisma", icon: "devicon-prisma-original" },
+  { name: "WordPress", icon: "devicon-wordpress-plain" },
 ];
 
-const aiTooling: Tool[] = [
+const databases: Tool[] = [
+  { name: "PostgreSQL", icon: "devicon-postgresql-plain" },
+  { name: "SQL Server", icon: "devicon-microsoftsqlserver-plain" },
+  { name: "SQLite", icon: "devicon-sqlite-plain" },
+];
+
+const tools: Tool[] = [
+  { name: "Git", icon: "devicon-git-plain" },
+  { name: "GitHub", icon: "devicon-github-original" },
+  { name: "Docker", icon: "devicon-docker-plain" },
+  { name: "VS Code", icon: "devicon-vscode-plain" },
   { name: "Claude Code", glyph: "✳" },
-  { name: "MCP", glyph: "⇄" },
-  { name: "Engram", glyph: "◈" },
 ];
 
 const groups = [
   { title: "Lenguajes", items: languages },
-  { title: "Tecnologías", items: technologies },
-  { title: "IA y tooling", items: aiTooling },
+  { title: "Frameworks y librerías", items: frameworks },
+  { title: "Bases de datos", items: databases },
+  { title: "Herramientas", items: tools },
 ];
 ---
 
 <section id="stack" class="mx-auto max-w-5xl px-6 py-28">
   <p data-animate class="eyebrow" data-index="02">Stack</p>
   <h2 data-animate class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-    Herramientas que uso
+    Tecnologías con las que trabajo
   </h2>
 
   <div class="mt-12 space-y-10">
