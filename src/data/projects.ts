@@ -220,18 +220,18 @@ export const projects: Project[] = [
     images: [],
   },
   {
-    slug: "copiloto-llamada",
-    name: "Copiloto de Llamada",
+    slug: "callassist",
+    name: "CallAssist",
     tagline: "Asistente de IA en tiempo real para videollamadas",
     problem: "Durante una llamada no siempre hay tiempo de buscar la respuesta a una pregunta técnica.",
     solution:
       "App de escritorio para Windows que captura el audio del sistema (WASAPI loopback), lo transcribe localmente en la GPU, detecta el fin de cada pregunta por la pausa y muestra una respuesta generada por IA en una ventana flotante, con hilos separados para no congelar la interfaz.",
-    role: "Desarrollador — proyecto personal, audio en tiempo real e integración con IA.",
+    role: "Codesarrollador junto a @FICF0X — interfaz de chat, transcripción en vivo, memoria e historial de conversaciones, y selector de audio.",
     tech: ["Python", "faster-whisper", "PySide6", "webrtcvad", "Gemini API"],
     kind: "IA · Escritorio",
     category: "personal",
-    repo: "https://github.com/AroxArth/copiloto-llamada",
-    client: "Proyecto personal",
+    repo: "https://github.com/FICF0X/CallAssist",
+    client: "Proyecto personal en equipo de dos",
     images: [],
   },
   {
